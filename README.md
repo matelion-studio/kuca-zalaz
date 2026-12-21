@@ -4,7 +4,7 @@
 
 **Concept site for a holiday house in Istria: the visitor surfaces from the pool and walks through the whole house by scrolling, up to the sea view.**
 
-- **Live demo:** [matelion-studio.github.io/kuca-zalaz](https://matelion-studio.github.io/kuca-zalaz/)
+- **Live demo:** [matelionstudio.com/kuca-zalaz](https://matelionstudio.com/kuca-zalaz/)
 - **Status:** Concept. The house, the footage and all details are invented.
 - **Built by:** [Matelion Studio](https://matelionstudio.com)
 
