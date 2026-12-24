@@ -73,14 +73,17 @@ button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:46px;padding:0 22
 </style></head><body>
 <style>
 #tour{height:1236vh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#062a31}
+#stage{--shade:72px;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#062a31}
 #film{position:absolute;inset:0;width:100%;height:100%;background:url(slike/prva.webp) center/cover}
 #bar{position:absolute;z-index:3;top:0;left:0;height:3px;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:opacity .6s}
-#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(4 26 31/.82),rgb(4 26 31/.3) 32%,transparent 55%),linear-gradient(to bottom,rgb(4 26 31/.55),transparent 18%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(4 26 31/.82),rgb(4 26 31/.3) 32%,transparent 55%),linear-gradient(to bottom,rgb(4 26 31/.74),rgb(4 26 31/.64) var(--shade),transparent calc(var(--shade) + 130px))}
 .over{position:absolute;z-index:2}
-.top{inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,48px)}
-.top b{font:400 22px/1 Marcellus,Georgia,serif}
-.top button{background:var(--sun);color:var(--ink)}
+.top{inset:0 0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;padding:18px clamp(16px,4vw,48px)}
+.top b{align-self:end;font:400 22px/1 Marcellus,Georgia,serif}
+.top button{grid-area:1/2/span 2;background:var(--sun);color:var(--ink)}
+/* Oznaka demoa stoji uz ime kuće na svakom kadru, pa zatamnjenje iznad drži kontrast barem 4,5 : 1. */
+.demo{align-self:start;margin-top:6px;font-size:14px;line-height:1.35;text-wrap:balance}
+@media (max-width:600px){#stage{--shade:112px}.top button{grid-area:1/2}.demo{grid-column:1/-1;max-width:15em}}
 .cap{left:clamp(16px,4vw,48px);right:16px;bottom:104px;max-width:560px;opacity:0;visibility:hidden;transition:opacity .35s}
 .cap.on{opacity:1;visibility:visible}
 .cap h1{font-size:clamp(40px,7vw,76px)}.cap h2{font-size:clamp(34px,5vw,54px)}
@@ -94,7 +97,7 @@ nav button[aria-current]{border-color:var(--sun);color:var(--sun);font-weight:60
 <div id="stage">
 <canvas id="film" role="img" aria-label="Pogled dok hodaš kroz kuću"></canvas>
 <i id="bar" aria-hidden="true"></i>
-<div class="over top"><b>Kuća Zalaz<small style="display:block;margin-top:6px;font:400 13px/1 Figtree,system-ui,sans-serif">Demo</small></b><button class="book">Provjeri dostupnost</button></div>
+<div class="over top"><b>Kuća Zalaz</b><p class="demo">Demo. Kuća je izmišljena, snimka je računalno stvorena.</p><button class="book">Provjeri dostupnost</button></div>
 <div class="over cap on" data-a="0" data-b="6"><h1>Izroni i&nbsp;uđi u kuću</h1><p>Skrolaj prema dolje i iz bazena kreni prema vratima. Skrolaj natrag i vraćaš se.</p></div>
 <div class="over cap" data-a="6.3" data-b="8.6"><h2>Terasa uz bazen</h2><p>Kamen oko bazena drži toplinu dana dugo nakon što sunce padne.</p></div>
 <div class="over cap" data-a="9.1" data-b="11.6"><h2>Četiri stepenice do kuće</h2><p>Vrata se otvaraju cijelom širinom, pa su terasa i blagovaonica jedan prostor.</p></div>
